@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* react-day-picker theming */
+.rdp {
+  --rdp-cell-size: 36px;
+  --rdp-accent-color: #6366f1;
+  --rdp-background-color: rgba(99, 102, 241, 0.1);
+  color: inherit;
+  margin: 0;
+}
+
+.rdp-button:hover:not([disabled]):not(.rdp-day_selected) {
+  background-color: #f3f4f6;
+}
+
+.dark .rdp-button:hover:not([disabled]):not(.rdp-day_selected) {
+  background-color: #222228;
+}
+
+.dark .rdp-head_cell {
+  color: #6b7280;
+}
+
+.dark .rdp-day {
+  color: #e5e7eb;
+}
+
+.dark .rdp-day_outside {
+  opacity: 0.4;
+}
+
+.dark .rdp-caption_label {
+  color: #f9fafb;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-white dark:bg-[#111113] text-gray-900 dark:text-gray-100 font-sans;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-200 dark:bg-gray-700 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-300 dark:bg-gray-600;
+  }
+}
+
+@layer utilities {
+  .card {
+    @apply bg-white dark:bg-[#1a1a1f] border border-gray-100 dark:border-[#2e2e36] rounded-xl shadow-card;
+  }
+
+  .sidebar-item {
+    @apply flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors cursor-pointer;
+  }
+
+  .sidebar-item-active {
+    @apply bg-brand-500/10 text-brand-600 dark:text-brand-200 dark:bg-brand-500/20;
+  }
+
+  .sidebar-item-inactive {
+    @apply text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-[#222228] hover:text-gray-700 dark:hover:text-gray-200;
+  }
+}
